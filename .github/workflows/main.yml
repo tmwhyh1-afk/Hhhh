@@ -1,0 +1,30 @@
+name: Telegram Compare Bot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Project
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Libraries
+        run: |
+          pip install python-telegram-bot==20.7
+          pip install pandas
+          pip install openpyxl
+          pip install pdfplumber
+
+      - name: Start Bot
+        env:
+          BOT_TOKEN: 8792686474:AAFmWTm7If7pDpHy0_8M3cJT1YvlyO5RZjI
+        run: |
+          python main.py
